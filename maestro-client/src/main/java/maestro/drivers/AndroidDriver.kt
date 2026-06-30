@@ -1260,10 +1260,11 @@ class AndroidDriver(
 
     private fun AdbShellStream?.successfullyStarted(): Boolean {
         val output = this?.read()
+        val text = output.toString()
         return when {
-            output is AdbShellPacket.StdError -> false
-            output.toString().contains("FAILED", true) -> false
-            output.toString().contains("UNABLE", true) -> false
+            text.contains("FAILED", true) -> false
+            text.contains("UNABLE", true) -> false
+            output is AdbShellPacket.StdError -> text.contains("librga:RGA_GET_VERSION", true) || text.contains("rgaFd", true)
             else -> true
         }
     }
